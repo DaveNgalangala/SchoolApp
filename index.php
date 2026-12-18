@@ -1,5 +1,5 @@
 <?php
-
+// Menu en boucle écris par Dave NGALANGALA 
 include('config.php');  
 include('fonctions.php');
 
