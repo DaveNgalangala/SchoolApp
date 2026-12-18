@@ -23,9 +23,15 @@ function newEleve(array &$banaClass)
 function Touteleve(array $banaClass)
 {
     echo "Voici la liste de tous les élèves avec moyenne et mention.\n";
+    $totalMoyennes = 0;
+    $nbValident = 0;
     foreach ($banaClass as $infoEleve) {
         $namEleve = $infoEleve['Nom'] . "  ";
         $moyenne = array_sum($infoEleve['Notes']) / count($infoEleve['Notes']);
+        $totalMoyennes += $moyenne;
+        if ($moyenne >= 10) {
+            $nbValident++;
+        }
         echo $namEleve . " " . round($moyenne) . "  ";
         if ($moyenne < 10) {
             echo "Insuffisant \n";
@@ -38,6 +44,29 @@ function Touteleve(array $banaClass)
         } elseif ($moyenne <= 20) {
             echo "Très bien \n";
         }
+    }
+
+    $nbEleves = count($banaClass);
+    if ($nbEleves > 0) {
+        $moyenneClasse = $totalMoyennes / $nbEleves;
+        echo "\n";
+        echo "Moyenne de la classe : " . round($moyenneClasse, 2) . " /20\n";
+        echo "Nombre d'élèves qui valident : " . $nbValident . " / " . $nbEleves . "\n";
+
+        echo "Mention de la classe : ";
+        if ($moyenneClasse < 10) {
+            echo "Insuffisant \n";
+        } elseif ($moyenneClasse <= 12) {
+            echo "Passable \n";
+        } elseif ($moyenneClasse <= 14) {
+            echo "Assez bien \n";
+        } elseif ($moyenneClasse <= 16) {
+            echo "bien \n";
+        } elseif ($moyenneClasse <= 20) {
+            echo "Très bien \n";
+        }
+    } else {
+        echo "\nAucun élève dans la classe.\n";
     }
 }
 
